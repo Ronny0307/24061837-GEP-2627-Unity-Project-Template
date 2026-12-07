@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 public class InventoryManager : MonoBehaviour
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -78,14 +79,18 @@ public class InventoryManager : MonoBehaviour
         {
             InventoryItem item = inventory[0];
             GameObject itemObject=item.gameObject;
+            string temp = item.gameObject.name;
             inventory.Remove(item);
 
             Vector3 position =
                 GetComponent<Transform>().position + GetComponent<Transform>().forward + Vector3.up;
             Quaternion rotation = Quaternion.Euler(0, 180, 0)* GetComponent<Transform>().rotation;
             GameObject newItem = Instantiate(itemObject, position, rotation, Items);
+
             newItem.SetActive(true);
             Destroy(itemObject);
+            newItem.gameObject.name = temp;
+
             //updateitems();
         }
     }
